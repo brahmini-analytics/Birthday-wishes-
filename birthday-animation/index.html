@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Celebration!</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-gold">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient Particles -->
+  <div class="ambient-particles" id="ambient-particles"></div>
+
+  <!-- Setup Screen -->
+  <div class="screen active" id="setup-screen">
+    <div class="setup-container glass">
+      <div class="setup-header">
+        <h1>Create a Birthday Surprise</h1>
+        <p>Personalize the animation, choose a styling theme, and start the celebration!</p>
+      </div>
+
+      <form id="setup-form">
+        <div class="form-group">
+          <label for="recipient-name">Birthday Person's Name</label>
+          <input type="text" id="recipient-name" required placeholder="Enter name (e.g., Brahmini)" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label>Choose a Theme</label>
+          <div class="theme-grid">
+            <label class="theme-option">
+              <input type="radio" name="theme" value="theme-gold" checked>
+              <div class="theme-preview gold">
+                <span class="theme-name">Royal Gold</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="theme-pastel">
+              <div class="theme-preview pastel">
+                <span class="theme-name">Sweet Pastel</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="theme-neon">
+              <div class="theme-preview neon">
+                <span class="theme-name">Neon Party</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="theme-rose">
+              <div class="theme-preview rose">
+                <span class="theme-name">Elegant Rose</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custom-message">Custom Greeting Message</label>
+          <textarea id="custom-message" rows="3" placeholder="Wishing you a year filled with love, laughter, and endless joy! Happy Birthday!"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="start-btn">
+          <span>Launch Celebration</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Celebration Screen -->
+  <div class="screen" id="celebration-screen">
+    <!-- Controls Overlay -->
+    <div class="controls-overlay">
+      <button class="btn-icon" id="btn-back" title="Go back to setup">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="btn-icon" id="btn-audio" title="Toggle Music">
+        <!-- Audio On Icon -->
+        <svg id="icon-audio-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <!-- Audio Off Icon (hidden by default) -->
+        <svg id="icon-audio-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+
+    <!-- Celebration Layout -->
+    <div class="celebration-container">
+      
+      <!-- Top banner / Greeting text -->
+      <div class="celebration-header">
+        <h2 id="birthday-title" class="animate-pop">Happy Birthday, <span id="birthday-name">Brahmini</span>!</h2>
+        <p class="subtitle" id="cake-instruction">Click the candles to blow them out!</p>
+      </div>
+
+      <!-- Main Interactive Content Row -->
+      <div class="interactive-stage">
+        
+        <!-- Left Side: 3D Greeting Card -->
+        <div class="card-wrapper">
+          <div class="card-3d" id="birthday-card">
+            <div class="card-face card-front">
+              <div class="card-front-design">
+                <div class="ribbon"></div>
+                <div class="front-title">For You</div>
+                <div class="gift-box-icon">🎁</div>
+                <p class="click-hint">Click to Open</p>
+              </div>
+            </div>
+            <div class="card-face card-inside-left">
+              <div class="inside-left-design">
+                <div class="balloon-illustration">🎈</div>
+                <div class="confetti-illustration">🎉</div>
+              </div>
+            </div>
+            <div class="card-face card-inside-right">
+              <div class="card-message-box">
+                <h3>Happy Birthday!</h3>
+                <p id="card-message-text">Wishing you a year filled with love, laughter, and endless joy! Happy Birthday!</p>
+                <div class="signature">With Love ❤️</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Birthday Cake -->
+        <div class="cake-wrapper">
+          <div class="cake-container" id="cake-container">
+            <!-- Candles (Dynamically populated/controlled) -->
+            <div class="candles-row">
+              <div class="candle" id="candle-1">
+                <div class="flame"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle" id="candle-2">
+                <div class="flame"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle" id="candle-3">
+                <div class="flame"></div>
+                <div class="candle-stick"></div>
+              </div>
+            </div>
+            
+            <!-- Cake layers -->
+            <div class="cake">
+              <div class="frosting-top"></div>
+              <div class="cake-layer layer-top">
+                <div class="drips">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-layer layer-middle"></div>
+              <div class="cake-layer layer-bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
